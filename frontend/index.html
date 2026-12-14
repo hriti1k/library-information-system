@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Information System | DBMS Project</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">📚</div><div><strong>LibraDesk</strong><small>Library Management</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+    <button class="nav-item" data-view="books"><span>▤</span> Book Catalogue</button>
+    <button class="nav-item" data-view="members"><span>♙</span> Members</button>
+    <button class="nav-item" data-view="issues"><span>⇄</span> Issue / Return</button>
+    <button class="nav-item" data-view="reports"><span>▥</span> Reports</button>
+    <div class="sidebar-footer"><div class="avatar">HK</div><div><strong>Hritik Kumar</strong><small>Library Administrator</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">ITS ENGINEERING COLLEGE · DBMS PROJECT</div><h1 id="page-title">Dashboard</h1></div><div class="top-right"><span class="status-dot"></span><span>Database app</span><div class="avatar">HK</div></div></header>
+    <section class="content">
+      <div id="notice" class="notice hidden"></div>
+      <section id="dashboard-view" class="view">
+        <div class="welcome"><div><div class="eyebrow light">LIBRARY OVERVIEW</div><h2>Good day, Hritik 👋</h2><p>Here’s what’s happening in your library today.</p></div><div class="welcome-art">📖</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total book titles</span><span class="stat-icon blue">▤</span></div><strong id="stat-titles">—</strong><small>Distinct catalogue entries</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Available copies</span><span class="stat-icon green">✓</span></div><strong id="stat-available">—</strong><small>Ready to be issued</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Registered members</span><span class="stat-icon purple">♙</span></div><strong id="stat-members">—</strong><small>Students, faculty and staff</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Active issues</span><span class="stat-icon orange">⇄</span></div><strong id="stat-issues">—</strong><small><span id="stat-overdue">—</span> overdue</small></article>
+        </div>
+        <div class="panel"><div class="panel-heading"><div><h3>Recent transactions</h3><p>Latest book issue and return activity</p></div><button class="text-button" data-go="issues">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Book title</th><th>Member</th><th>Issue date</th><th>Due date</th><th>Status</th></tr></thead><tbody id="recent-table"></tbody></table></div></div>
+      </section>
+      <section id="books-view" class="view hidden">
+        <div class="toolbar"><div><h2>Book catalogue</h2><p>Manage titles and available stock.</p></div><button class="primary" id="open-book-modal">＋ Add book</button></div>
+        <div class="panel"><div class="search-row"><input id="book-search" placeholder="Search title, ISBN, author or category…"><span id="book-count" class="muted"></span></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Book title</th><th>Author</th><th>Category</th><th>ISBN</th><th>Stock</th><th>Availability</th><th></th></tr></thead><tbody id="books-table"></tbody></table></div></div>
+      </section>
+      <section id="members-view" class="view hidden">
+        <div class="toolbar"><div><h2>Library members</h2><p>Student, faculty and staff membership records.</p></div><button class="primary" id="open-member-modal">＋ Register member</button></div>
+        <div class="panel"><div class="search-row"><input id="member-search" placeholder="Search member name or member number…"><span id="member-count" class="muted"></span></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Member number</th><th>Email</th><th>Phone</th><th>Type</th><th>Joined</th></tr></thead><tbody id="members-table"></tbody></table></div></div>
+      </section>
+      <section id="issues-view" class="view hidden">
+        <div class="toolbar"><div><h2>Issue & return desk</h2><p>Track loans, due dates and returned books.</p></div><button class="primary" id="open-issue-modal">＋ Issue a book</button></div>
+        <div class="filter-row"><button class="filter active" data-filter="all">All transactions</button><button class="filter" data-filter="Issued">Currently issued</button><button class="filter" data-filter="Overdue">Overdue</button><button class="filter" data-filter="Returned">Returned</button></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Issue ID</th><th>Book</th><th>Member</th><th>Issue date</th><th>Due date</th><th>Status</th><th>Fine</th><th>Action</th></tr></thead><tbody id="issues-table"></tbody></table></div></div>
+      </section>
+      <section id="reports-view" class="view hidden">
+        <div class="toolbar"><div><h2>Reports & insights</h2><p>Quick reports generated from the MySQL database.</p></div><button class="secondary" id="export-report">↓ Export CSV</button></div>
+        <div class="stats-grid report-stats"><article class="stat-card"><span>Overdue books</span><strong id="report-overdue-count">—</strong><small>Need follow-up</small></article><article class="stat-card"><span>Estimated fines</span><strong id="report-fines">—</strong><small>₹5 per overdue day</small></article><article class="stat-card"><span>Total book copies</span><strong id="report-copies">—</strong><small>Across all titles</small></article></div>
+        <div class="panel"><div class="panel-heading"><div><h3>Overdue report</h3><p>Open loans past their due date</p></div><span class="pill overdue">Action needed</span></div><div class="table-wrap"><table><thead><tr><th>Issue ID</th><th>Book title</th><th>Member</th><th>Due date</th><th>Overdue days</th><th>Estimated fine</th></tr></thead><tbody id="overdue-table"></tbody></table></div></div>
+      </section>
+      <footer>Library Information System · Hritik Kumar</footer>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="book-modal"><form class="modal" id="book-form"><div class="modal-head"><div><h3>Add a book</h3><p>Add a new title to the catalogue.</p></div><button type="button" class="close" data-close>×</button></div><label>Book title<input name="title" required maxlength="200" placeholder="e.g. Database System Concepts"></label><div class="form-grid"><label>ISBN<input name="isbn" maxlength="20" placeholder="ISBN (optional)"></label><label>Publication year<input name="publication_year" type="number" min="1000" max="2155" placeholder="2024"></label><label>Category<select name="category_id" id="book-category"><option value="">Select category</option></select></label><label>Publisher<select name="publisher_id" id="book-publisher"><option value="">Select publisher</option></select></label><label>Total copies<input name="total_copies" type="number" min="1" max="10000" value="1" required></label></div><div class="modal-actions"><button type="button" class="secondary" data-close>Cancel</button><button class="primary">Save book</button></div></form></div>
+<div class="modal-backdrop hidden" id="member-modal"><form class="modal" id="member-form"><div class="modal-head"><div><h3>Register a member</h3><p>Create a library membership record.</p></div><button type="button" class="close" data-close>×</button></div><label>Full name<input name="member_name" required maxlength="150"></label><div class="form-grid"><label>Member number<input name="member_no" required maxlength="50" placeholder="e.g. CSE2026-03"></label><label>Member type<select name="member_type"><option>Student</option><option>Faculty</option><option>Staff</option></select></label><label>Email<input name="email" type="email"></label><label>Phone<input name="phone" maxlength="25"></label></div><div class="modal-actions"><button type="button" class="secondary" data-close>Cancel</button><button class="primary">Register member</button></div></form></div>
+<div class="modal-backdrop hidden" id="issue-modal"><form class="modal" id="issue-form"><div class="modal-head"><div><h3>Issue a book</h3><p>Choose a member, book and due date.</p></div><button type="button" class="close" data-close>×</button></div><label>Book<select name="book_id" id="issue-book" required></select></label><label>Member<select name="member_id" id="issue-member" required></select></label><label>Due date<input name="due_date" id="due-date" type="date" required></label><div class="modal-actions"><button type="button" class="secondary" data-close>Cancel</button><button class="primary">Confirm issue</button></div></form></div>
+<script src="/static/app.js"></script>
+</body></html>
